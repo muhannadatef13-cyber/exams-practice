@@ -193,33 +193,6 @@ textarea.ans{width:100%;min-height:120px;padding:12px;border:1.5px solid var(--l
  .mine{background:#1b262e;border-color:#3b4a58;color:#d3dee6}
  .badge2{background:#3a2a10;color:#f0c47a}
 }
-
-/* محاولات — سجل النتائج */
-.tries{margin-top:14px}
-.tries h3{font-size:15px;margin:18px 0 8px}
-.tries .row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.try{flex:none;min-width:118px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 11px;scroll-snap-align:start}
-.try .n{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;align-items:center}
-.try .n b{font-weight:700;color:var(--brand-2);font-size:11px;background:var(--brand-soft);padding:0 6px;border-radius:99px}
-.try .s{font-size:22px;font-weight:800;color:var(--brand-2);line-height:1.25;font-variant-numeric:tabular-nums;margin-top:2px}
-.try .s small{font-size:12px;font-weight:600;color:var(--muted)}
-.try .p{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
-.try .d{font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap}
-.try .t{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.try.now{border-color:var(--brand);background:var(--brand-soft)}
-.try .up{color:var(--ok);font-weight:700}
-.try .dn{color:var(--bad);font-weight:700}
-.try .eq{color:var(--muted);font-weight:700}
-.triesum{font-size:12.5px;color:var(--muted);margin-top:8px}
-.tminis{display:block;margin-top:7px}
-.tmini{display:inline-block;background:#f1f3f5;color:#4b5a68;font-size:11.5px;padding:1px 7px;border-radius:99px;margin-inline-end:4px;font-variant-numeric:tabular-nums}
-.tmini.now{background:var(--brand-soft);color:var(--brand-2);font-weight:700}
-@media (prefers-color-scheme: dark){
-  .tmini{background:#22303a;color:#c6d3de}
-  .tmini.now{background:#12312e;color:#5ec7ba}
-  .try.now{background:#12312e;border-color:var(--brand)}
-  .try .n b{background:#12312e;color:#5ec7ba}
-}
 </style>
 </head>
 <body>
@@ -240,7 +213,7 @@ let DEVON = false; try{ DEVON = sessionStorage.getItem('exam.dev')==='1'; }catch
 /* ================================ */
 const app = document.getElementById('app');
 const sheet = document.getElementById('sheet');
-let S = {view:'home', cid:null, i:0, answers:{}, essays:{}, marks:{}, info:{name:'',seat:'',model:'أ'}, start:null, pausedAt:null, pauseAccum:0, reveal:null, result:null, _attemptLogged:false};
+let S = {view:'home', cid:null, i:0, answers:{}, essays:{}, marks:{}, info:{name:'',seat:'',model:'أ'}, start:null, pausedAt:null, pauseAccum:0, reveal:null, result:null};
 
 function course(id){ return COURSES.find(c=>c.id===id); }
 function objQ(c){
@@ -258,67 +231,8 @@ function save(){
   try{ localStorage.setItem(KEY+S.cid, JSON.stringify({answers:S.answers,essays:S.essays,marks:S.marks,info:S.info,i:S.i,start:S.start,pausedAt:S.pausedAt,pauseAccum:S.pauseAccum||0,submitted:S.view==='result'})); }catch(e){}
 }
 function load(cid){ try{ return JSON.parse(localStorage.getItem(KEY+cid)||'null'); }catch(e){ return null; } }
-function lastRec(cid){ try{ return JSON.parse(localStorage.getItem(KEY+cid+'.last')||'null'); }catch(e){ return null; } }
-function lastScore(cid){ const r=lastRec(cid); return (r&&r.score!=null)?r.score:null; }
+function lastScore(cid){ try{ const r=JSON.parse(localStorage.getItem(KEY+cid+'.last')||'null'); return r?r.score:null; }catch(e){ return null; } }
 function clearStore(cid){ try{ localStorage.removeItem(KEY+cid); localStorage.removeItem(KEY+cid+'.last'); }catch(e){} }
-/* ====== سجل المحاولات ====== */
-const TRY_MAX = 30;
-function triesOf(cid){
-  let arr=null;
-  try{ arr=JSON.parse(localStorage.getItem(KEY+cid+'.tries')||'null'); }catch(e){}
-  if(Array.isArray(arr)) return arr;
-  const r=lastRec(cid), c=course(cid);
-  if(r&&r.score!=null&&c) return [{at:r.at||Date.now(), score:r.score, total:objQ(c).length, used:null, legacy:true}];
-  return [];
-}
-function addTry(cid, score, total, usedMs, over){
-  const arr=triesOf(cid).slice();
-  arr.unshift({at:Date.now(), score:score, total:total, used:(usedMs==null?null:Math.round(usedMs)), over:!!over});
-  try{ localStorage.setItem(KEY+cid+'.tries', JSON.stringify(arr.slice(0,TRY_MAX))); }catch(e){}
-}
-const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-function fmtWhen(at){ const d=new Date(at); const p=n=>String(n).padStart(2,'0');
-  return d.getDate()+' '+MONTHS[d.getMonth()]+' · '+p(d.getHours())+':'+p(d.getMinutes()); }
-function fmtClock(ms){ if(ms==null||isNaN(ms)) return '—'; ms=Math.max(0,Math.round(ms/1000));
-  const h=Math.floor(ms/3600), m=Math.floor(ms%3600/60), s=ms%60; const p=n=>String(n).padStart(2,'0');
-  return h>0?(h+':'+p(m)+':'+p(s)):(p(m)+':'+p(s)); }
-function deltaTxt(d){ return d>0?('<span class="up">▲ '+d+'</span>'):(d<0?('<span class="dn">▼ '+(-d)+'</span>'):'<span class="eq">= نفس الدرجة</span>'); }
-function triesBlock(c){
-  const arr=triesOf(c.id), n=arr.length;
-  let html='<div class="tries"><h3>محاولاتك في المادة</h3>';
-  if(!n) return html+'<div class="hint" style="text-align:right">لسه مفيش محاولات مسجلة — أول محاولة هتظهر هنا بعد التسليم.</div></div>';
-  const cards=arr.map((a,k)=>{
-    const total=a.total||objQ(c).length;
-    const pc=Math.round(a.score/total*100);
-    const prev=arr[k+1];
-    const dt=prev?deltaTxt(a.score-prev.score):'';
-    return '<div class="try'+(k===0?' now':'')+'">'
-      +'<div class="n"><span>المحاولة '+(n-k)+'</span>'+(k===0?'<b>الآن</b>':'')+'</div>'
-      +'<div class="s">'+a.score+'<small> من '+total+'</small></div>'
-      +'<div class="p">'+pc+'%'+(dt?' · '+dt:'')+'</div>'
-      +'<div class="d">'+fmtWhen(a.at)+'</div>'
-      +'<div class="t">⏱ '+fmtClock(a.used)+'</div></div>';
-  }).join('');
-  html+='<div class="row">'+cards+'</div>';
-  if(n>1){
-    const d=arr[0].score-arr[1].score;
-    const sum = d>0?('أحسن من المحاولة اللي قبلها بـ '+d+' درجة'):(d<0?('أقل من المحاولة اللي قبلها بـ '+(-d)+' درجة'):'نفس درجة المحاولة اللي قبلها');
-    html+='<div class="triesum">'+sum+' · إجمالي المحاولات: '+n+'</div>';
-  } else {
-    html+='<div class="triesum">دي أول محاولة مسجلة — اللي جاي هيتقارن بيها</div>';
-  }
-  return html+'</div>';
-}
-function miniTries(c){
-  const arr=triesOf(c.id);
-  if(!arr.length) return '';
-  const show=arr.slice(0,3);
-  const pills=show.map((a,k)=>{ const total=a.total||objQ(c).length;
-    return '<span class="tmini'+(k===0?' now':'')+'">'+a.score+' من '+total+'</span>'; }).join('');
-  const more=arr.length>3?('<span class="tmini">+ '+(arr.length-3)+'</span>'):'';
-  return '<span class="tminis">'+pills+more+'</span>';
-}
-/* ============================ */
 function objAnswered(c){ const o=objQ(c); let n=0; o.forEach((q,k)=>{ if(S.answers[k]!==undefined) n++; }); return n; }
 function esc(s){ return String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
 
@@ -411,7 +325,7 @@ function renderHome(){
     return '<button class="course" data-cid="'+c.id+'" '+(ready?'':'disabled')+'>'
       +'<span class="num">'+(idx+1)+'</span>'
       +'<span class="body"><span class="name">'+esc(c.name)+'</span>'
-      +'<span class="meta">'+esc(c.meta)+'</span><br>'+tag+miniTries(c)+'</span></button>';
+      +'<span class="meta">'+esc(c.meta)+'</span><br>'+tag+'</span></button>';
   }).join('');
   app.innerHTML='<div class="top"><div class="top-in"><div style="flex:1"><h1>امتحانات المقررات<span class="sub">خدمة اجتماعية — المستوى الأول انتساب</span></h1></div></div></div>'
     +'<div class="wrap"><div class="hero"><h2>اختار المادة وابدأ</h2>'
@@ -427,8 +341,8 @@ function openCover(cid){
   const c=course(cid); if(!c||!c.sections||!c.sections.length) return;
   S.cid=cid;
   const saved=load(cid);
-  if(saved){ S.answers=saved.answers||{}; S.essays=saved.essays||{}; S.marks=saved.marks||{}; S.info=saved.info||S.info; S.i=saved.i||0; S.start=saved.start||null; S.pausedAt=saved.pausedAt||null; S.pauseAccum=saved.pauseAccum||0; S._submitted=!!saved.submitted; S._attemptLogged=!!saved.submitted; }
-  else { S.answers={}; S.essays={}; S.marks={}; S.i=0; S.start=null; S.pausedAt=null; S.pauseAccum=0; S.reveal=null; S._submitted=false; S._attemptLogged=false; }
+  if(saved){ S.answers=saved.answers||{}; S.essays=saved.essays||{}; S.marks=saved.marks||{}; S.info=saved.info||S.info; S.i=saved.i||0; S.start=saved.start||null; S.pausedAt=saved.pausedAt||null; S.pauseAccum=saved.pauseAccum||0; S._submitted=!!saved.submitted; }
+  else { S.answers={}; S.essays={}; S.marks={}; S.i=0; S.start=null; S.pausedAt=null; S.pauseAccum=0; S.reveal=null; S._submitted=false; }
   S.view='cover';
   const nTf=(c.sections.find(s=>s.id==='tf')||{questions:[]}).questions.length;
   const nMcq=(c.sections.find(s=>s.id==='mcq')||{questions:[]}).questions.length;
@@ -570,7 +484,6 @@ function submitExam(force, dev){
     if(S.answers[k]===q.a){ score++; per[q.c].ok++; secs[q.sec].ok++; } });
   const t=timeInfo();
   S.result={score,per,secs,usedMs:t?t.used:null,over:t?t.over:false}; S.view='result'; S._submitted=true;
-  if(!S._attemptLogged){ addTry(c.id, score, o.length, t?t.used:null, t?t.over:false); S._attemptLogged=true; }
   try{ localStorage.setItem(KEY+c.id+'.last',JSON.stringify({score,at:Date.now()})); }catch(e){}
   save(); renderResult();
 }
@@ -604,7 +517,6 @@ function renderResult(){
     +(r.usedMs!=null?'<div class="frow"><b>الوقت المستغرق</b><span>'+fmtT(r.usedMs)+(r.over?' (وقت إضافي '+fmtT(r.usedMs-(c.info.mins||120)*60000)+')':' من '+(c.info.mins||120)+' دقيقة')+'</span></div>':'')
     +'</div>'
     +'<div class="score"><div class="num">'+r.score+'</div><div class="of">من '+o.length+' في الأسئلة الموضوعية — '+pct+'%</div><div class="msg">'+msg+'</div></div>'
-    +triesBlock(c)
     +'<div class="chapters"><h3 style="font-size:15px;margin:18px 0 4px">درجتك في كل قسم</h3>'+secRows+'</div>'
     +'<div class="chapters"><h3 style="font-size:15px;margin:20px 0 10px">درجتك في كل فصل (الموضوعي)</h3>'+rows+'</div>'
     +'<h3 style="font-size:15px;margin:24px 0 6px">القسم الثالث — مقالي</h3>'
@@ -617,7 +529,7 @@ function renderResult(){
     +'<div class="nav" style="margin-top:18px"><button class="btn ghost" id="again">امتحان جديد</button><button class="btn primary" id="home">الرئيسية</button></div></div>';
   document.getElementById('back').onclick=renderHome;
   document.getElementById('home').onclick=renderHome;
-  document.getElementById('again').onclick=()=>{ uiAsk('امتحان جديد','هتبدأ من الأول وتضيع إجاباتك الحالية؟','ابدأ من الأول',()=>{ clearStore(S.cid); S.answers={}; S.essays={}; S.marks={}; S.i=0; S.result=null; S._submitted=false; S._attemptLogged=false; S.start=Date.now(); S.pausedAt=null; S.pauseAccum=0; save(); renderExam(); }); };
+  document.getElementById('again').onclick=()=>{ uiAsk('امتحان جديد','هتبدأ من الأول وتضيع إجاباتك الحالية؟','ابدأ من الأول',()=>{ clearStore(S.cid); S.answers={}; S.essays={}; S.marks={}; S.i=0; S.result=null; S._submitted=false; S.start=Date.now(); S.pausedAt=null; S.pauseAccum=0; save(); renderExam(); }); };
   document.getElementById('fAll').onclick=()=>{ document.getElementById('fAll').classList.add('on'); document.getElementById('fWrong').classList.remove('on'); drawReview(false); };
   document.getElementById('fWrong').onclick=()=>{ document.getElementById('fWrong').classList.add('on'); document.getElementById('fAll').classList.remove('on'); drawReview(true); };
   app.querySelectorAll('select[data-essay]').forEach(sel=>{
