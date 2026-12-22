@@ -53,6 +53,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .timer.paused{background:#334155;color:#fff}
 .tnote{background:var(--bad-soft);border:1px solid #f3c0c0;color:#8f1d1d;border-radius:var(--r-md);padding:10px 12px;
   font-size:13px;margin-top:12px;line-height:1.65}
+.ver{text-align:center;color:#9aa7b4;font-size:11.5px;margin-top:16px;letter-spacing:.3px;
+  -webkit-user-select:none;user-select:none}
+.credit{text-align:center;color:#8a97a5;font-size:12px;letter-spacing:.7px;margin-top:10px}
 /* dialogs */
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;z-index:100;padding:20px}
 .modalbox{background:var(--card);border-radius:var(--r-lg);padding:18px;max-width:340px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.2)}
@@ -333,7 +336,7 @@ function renderHome(){
     +'<div class="tabs"><button id="tabExam" class="'+(tab==='exam'?'on':'')+'">الامتحان الكامل</button>'
     +'<button id="tabSelf" class="'+(tab==='self'?'on':'')+'">اختبر نفسك في فصل</button></div>'
     +(tab==='exam'?examBody:selfBody)
-    +'<div class="foot">افتح الموقع والواي فاي شغال · تقدمك وإجاباتك محفوظة على هذا الجهاز فقط<br>الأسئلة مأخوذة من فصول المقرر الرسمية<div class="ver" id="ver">'+esc(VERSION)+'</div></div></div>';
+    +'<div class="foot">افتح الموقع والواي فاي شغال · تقدمك وإجاباتك محفوظة على هذا الجهاز فقط<br>الأسئلة مأخوذة من فصول المقرر الرسمية<div class="credit">By Muhannad</div><div class="ver" id="ver">'+esc(VERSION)+'</div></div></div>';
   app.querySelectorAll('.course').forEach(b=>b.onclick=()=>openCover(b.dataset.cid));
   app.querySelectorAll('.strow').forEach(b=>b.onclick=()=>renderUnits(b.dataset.cid));
   document.getElementById('tabExam').onclick=()=>{ if(tab!=='exam'){ S.homeTab='exam'; renderHome(); } };
@@ -370,6 +373,7 @@ function openCover(cid){
     +'</div>'
     +'<div class="nav" style="margin-top:16px"><button class="btn primary" id="start">'+(started?'متابعة الامتحان':'ابدأ الامتحان')+'</button></div>'
     +'<div class="hint">الدرجة تُحسب من '+objQ(c).length+' للأسئلة الموضوعية. المقالي '+nEs+' أسئلة × 10 درجات، بتصححها بنفسك بعد الامتحان بالإجابة النموذجية ونقاط التصحيح.</div>'
+    +'<div class="credit">By Muhannad</div>'
     +'<div class="ver" id="ver">'+esc(VERSION)+'</div>'
     +'</div>';
   document.getElementById('back').onclick=()=>{ renderHome(); };
@@ -540,6 +544,7 @@ function renderResult(){
     +'<div class="secrow" style="margin-top:14px"><b>مجموعك في المقالي</b><i id="essayTotal">—</i></div>'
     +'<div class="filters"><button class="on" id="fAll">كل الأسئلة الموضوعية</button><button id="fWrong">أخطائي فقط</button></div>'
     +'<div id="review"></div>'
+    +'<div class="credit">By Muhannad</div>'
     +'<div class="nav" style="margin-top:18px"><button class="btn ghost" id="again">امتحان جديد</button><button class="btn primary" id="home">الرئيسية</button></div></div>';
   document.getElementById('back').onclick=renderHome;
   document.getElementById('home').onclick=renderHome;
@@ -656,6 +661,7 @@ function renderUnits(cid){
     +'<p>'+(isEl?'المادة دي بتتذاكر بالعشرين عنصر بتوع دكتور نصر — كل عنصر اختبار لوحده.':'اختار الفصل اللي خلصت مذاكرته، وهتجاوب أسئلته لوحدها.')+'</p></div>'
     +'<div class="chlist">'+rows+'</div>'
     +'<div class="hint" style="text-align:right;margin-top:16px">الأسئلة المقالية مش موجودة هنا — دي في الامتحان الكامل بس.</div>'
+    +'<div class="credit">By Muhannad</div>'
     +'<div class="ver" id="ver">'+esc(VERSION)+'</div>'
     +'</div>';
   document.getElementById('back').onclick=renderHome;
@@ -752,6 +758,7 @@ function renderSelfResult(){
     +'<div class="b"><b>'+pct+'%</b><span>النسبة</span></div></div>'
     +'<div class="filters"><button class="on" id="cAll">كل الأسئلة</button><button id="cWrong">أخطائي فقط</button></div>'
     +'<div id="creview"></div>'
+    +'<div class="credit">By Muhannad</div>'
     +'<div class="nav" style="margin-top:18px"><button class="btn ghost" id="cAgain">أعد الاختبار</button><button class="btn primary" id="cList">اختار حاجة تانية</button></div>'
     +'</div>';
   document.getElementById('back').onclick=()=>renderUnits(ST.cid);
