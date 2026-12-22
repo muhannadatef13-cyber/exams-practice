@@ -660,7 +660,6 @@ let ST = {cid:null, u:0, i:0, answers:{}, result:null};
 /* وحدات الاختبار: المادة العادية = فصولها. مدخل الخدمة = مجموعات عناصر د. نصر (١–٤، ٥–٨، ٩–١٢، ١٣–١٦، ١٧–٢٠)
    ranges = أرقام أسئلة المادة الموضوعية (١ إلى ٩٥) اللي بتخص كل مجموعة، من غير أسئلة المقالي. */
 const EL_TITLES = ['تعريفات الرعاية الاجتماعية','مداخل الرعاية الاجتماعية','مكونات الرعاية الاجتماعية','خصائص الرعاية الاجتماعية','أهداف الرعاية الاجتماعية','ميادين الرعاية الاجتماعية','فلسفة الرعاية الاجتماعية','مبادئ الرعاية الاجتماعية','التشريعات المرتبطة بالرعاية','التطور التاريخي للرعاية الاجتماعية','المشكلات التي تتأثر بها الرعاية الاجتماعية','المتغيرات التي تؤثر في الرعاية الاجتماعية','صعوبة وضع تعريف واحد وشروط التعريف الجيد','أهمية وضع تعريف للخدمة الاجتماعية','التعريف الاصطلاحي للخدمة الاجتماعية','التعريف الإجرائي للخدمة الاجتماعية','مقومات مهنة الخدمة الاجتماعية','موقع الخدمة الاجتماعية في الرعاية الاجتماعية','العلاقة بين الخدمة الاجتماعية والرعاية الاجتماعية','مفاهيم مجالات الممارسة المهنية'];
-const AR_NUM = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠'];
 function isElemCourse(c){ return !!(c&&c.id==='sw'); }
 
 function chapCount(c){ return (c.chapters||[]).length; }
@@ -674,7 +673,7 @@ function unitsOf(c){
       secTitle:q.kind==='tf'?'القسم الأول — صح وغلط':'القسم الثاني — اختيار من متعدد'}));
     c._units=EL_TITLES.map((t,i)=>{
       const n=i+1;
-      return {key:String(n), name:'عنصر '+AR_NUM[i]+' — '+t, sub:'', num:n,
+      return {key:String(n), name:'عنصر '+n+' — '+t, sub:'', num:n,
         qs:all.filter(q=>Number(q.el)===n).concat(ex.filter(q=>Number(q.el)===n))};
     });
   } else {
@@ -762,7 +761,7 @@ function renderSelfTest(){
   }).join('');
   app.innerHTML='<div class="top"><div class="top-in">'
     +'<button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
-    +'<h1>'+esc(c.name)+'<span class="sub">اختبر نفسك · '+(isElemCourse(c)?('عنصر '+AR_NUM[ST.u-1]+' من '+us_len(c)):('فصل '+ST.u+' من '+chapCount(c)))+'</span></h1>'
+    +'<h1>'+esc(c.name)+'<span class="sub">اختبر نفسك · '+(isElemCourse(c)?('عنصر '+ST.u+' من '+us_len(c)):('فصل '+ST.u+' من '+chapCount(c)))+'</span></h1>'
     +'<button class="hbtn" id="fin">خلّص</button>'
     +'</div><div class="pbar"><i style="width:'+pct+'%"></i></div>'
     +'<div class="pinfo"><span>سؤال '+(ST.i+1)+' من '+n+'</span><span>جاوبت '+answered+' من '+n+'</span></div></div>'
