@@ -303,7 +303,7 @@ function triesBlock(c){
   if(n>1){
     const d=arr[0].score-arr[1].score;
     const sum = d>0?('أحسن من المحاولة اللي قبلها بـ '+d+' درجة'):(d<0?('أقل من المحاولة اللي قبلها بـ '+(-d)+' درجة'):'نفس درجة المحاولة اللي قبلها');
-    html+='<div class="triesum">'+sum+' · '+n+' محاولة محفوظة على الجهاز ده</div>';
+    html+='<div class="triesum">'+sum+' · إجمالي المحاولات: '+n+'</div>';
   } else {
     html+='<div class="triesum">دي أول محاولة مسجلة — اللي جاي هيتقارن بيها</div>';
   }
