@@ -10,49 +10,57 @@
   --bg:#f4f6f8; --card:#ffffff; --ink:#15202b; --muted:#5b6b7a;
   --brand:#0f766e; --brand-2:#115e59; --brand-soft:#e6f4f1;
   --line:#dfe5ea; --ok:#15803d; --ok-soft:#e8f5ec; --bad:#b91c1c; --bad-soft:#fdecec;
-  --amber:#b45309; --radius:16px;
+  --amber:#b45309;
+  --radius:16px; --r-lg:16px; --r-md:13px; --r-sm:10px; --r-pill:99px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.05);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--ink);
   font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
-  font-size:17px; line-height:1.75;
+  font-size:17px; line-height:1.7;
   padding-bottom:env(safe-area-inset-bottom);
 }
-.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
 button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
 a{color:var(--brand)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* header */
-.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:12px 14px 10px;
-  box-shadow:0 2px 10px rgba(15,23,42,.12)}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:12px 16px;
+  box-shadow:0 1px 8px rgba(15,23,42,.14)}
 .top-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .top h1{font-size:17px;margin:0;font-weight:700;flex:1;line-height:1.4}
 .top .sub{font-size:12.5px;opacity:.9;font-weight:400;display:block;margin-top:2px}
 .iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
   background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;flex:none}
 .iconbtn:active{background:rgba(255,255,255,.28)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.arw .ic{width:18px;height:18px;stroke-width:2.4}
+.hbtn{background:rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:9px 13px;font-size:13px;
+  font-weight:700;flex:none;line-height:1.2}
+.hbtn:active{background:rgba(255,255,255,.28)}
 /* progress */
-.pbar{height:8px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin-top:10px}
-.pbar > i{display:block;height:100%;background:#7ee0d3;border-radius:99px;transition:width .25s ease}
-.pinfo{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px;opacity:.95}
+.pbar{height:6px;background:rgba(255,255,255,.28);border-radius:var(--r-pill);overflow:hidden;margin-top:10px}
+.pbar > i{display:block;height:100%;background:#7ee0d3;border-radius:var(--r-pill);transition:width .25s ease}
+.pinfo{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-top:6px;opacity:.95}
 /* timer */
-.timer{font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:700;background:rgba(255,255,255,.2);
+.timer{font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;background:rgba(255,255,255,.2);
   padding:8px 10px;border-radius:11px;display:flex;align-items:center;gap:5px;flex:none;letter-spacing:.3px}
 .timer.warn{background:#f59e0b;color:#3a2402}
 .timer.over{background:#b91c1c;color:#fff}
-.tnote{background:#fdecec;border:1px solid #f3c0c0;color:#8f1d1d;border-radius:12px;padding:10px 12px;
-  font-size:13.5px;margin-top:12px;line-height:1.6}
 .timer.paused{background:#334155;color:#fff}
+.tnote{background:var(--bad-soft);border:1px solid #f3c0c0;color:#8f1d1d;border-radius:var(--r-md);padding:10px 12px;
+  font-size:13px;margin-top:12px;line-height:1.65}
 .opt.reveal{border-color:var(--ok);background:var(--ok-soft)}
-.ver{text-align:center;color:#9aa7b4;font-size:11.5px;margin-top:18px;letter-spacing:.3px;
+.ver{text-align:center;color:#9aa7b4;font-size:11.5px;margin-top:16px;letter-spacing:.3px;
   -webkit-user-select:none;user-select:none}
-.credit{text-align:center;color:#8a97a5;font-size:12px;letter-spacing:.7px;margin-top:12px}
+.credit{text-align:center;color:#8a97a5;font-size:12px;letter-spacing:.7px;margin-top:10px}
 /* dialogs */
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;z-index:100;padding:20px}
-.modalbox{background:#fff;border-radius:16px;padding:18px;max-width:340px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.modalbox h3{margin:0 0 8px;font-size:17px}
-.modalbox p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.7}
+.modalbox{background:var(--card);border-radius:var(--r-lg);padding:18px;max-width:340px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.modalbox h3{margin:0 0 8px;font-size:16.5px}
+.modalbox p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
 .modalbox .nav{margin-top:14px}
 /* dev bar */
 body.devin{padding-bottom:132px}
@@ -65,78 +73,146 @@ body.devin{padding-bottom:132px}
 #devbar input{width:56px;background:#1e293b;border:1px solid #334155;border-radius:9px;color:#fff;
   padding:7px 6px;font-size:12.5px;text-align:center}
 #devbar .devjump{display:flex;gap:6px;align-items:center}
+/* sections */
+.tabs{display:flex;gap:6px;background:#e6ebee;border-radius:var(--r-md);padding:5px;margin:16px 0 0}
+.tabs button{flex:1;padding:11px 6px;border-radius:var(--r-sm);font-size:14px;font-weight:700;color:#556675;line-height:1.35}
+.tabs button.on{background:var(--card);color:var(--brand-2);box-shadow:var(--shadow)}
+.hero{padding:20px 2px 4px}
+.hero h2{font-size:21px;margin:0 0 6px;line-height:1.4;font-weight:700}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.75}
 /* cards */
-.hero{padding:22px 4px 6px}
-.hero h2{font-size:23px;margin:0 0 6px;line-height:1.4}
-.hero p{margin:0;color:var(--muted);font-size:15px}
-.course{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin-top:14px;display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right}
-.course:active{border-color:var(--brand)}
-.course .num{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand-2);
-  display:grid;place-items:center;font-weight:700;flex:none;font-size:16px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:15px 16px;margin-top:12px;display:flex;gap:14px;align-items:flex-start;width:100%;text-align:right;
+  box-shadow:var(--shadow)}
+.course:active{border-color:var(--brand);background:var(--brand-soft)}
+.course .num{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand-2);
+  display:grid;place-items:center;font-weight:700;flex:none;font-size:15px}
 .course .body{flex:1;min-width:0}
-.course .name{display:block;font-weight:700;font-size:16.5px;line-height:1.45}
-.course .meta{display:block;color:var(--muted);font-size:13px;margin-top:3px}
-.course .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin-top:8px}
+.course .name{display:block;font-weight:700;font-size:16px;line-height:1.45}
+.course .meta{display:block;color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.6}
+.course .tag,.course .tags{display:block;margin-top:9px}
+.course .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:var(--r-pill)}
 .tag.ready{background:var(--brand-soft);color:var(--brand-2)}
 .tag.soon{background:#f1f3f5;color:#7a8794}
 .tag.resume{background:#fff7e6;color:var(--amber)}
 .course[disabled]{opacity:.62}
+/* rows (self-test course + unit list) */
+.strow,.chitem{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin-top:10px;box-shadow:var(--shadow)}
+.strow:active,.chitem:active{border-color:var(--brand);background:var(--brand-soft)}
+.strow[disabled],.chitem[disabled]{opacity:.6}
+.chitem{align-items:flex-start}
+.strow .cnum,.chitem .cnum{width:36px;height:36px;border-radius:11px;background:var(--brand-soft);color:var(--brand-2);
+  display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.chitem .cnum{width:34px;height:34px;margin-top:1px}
+.strow .cbody,.chitem .cbody{flex:1;min-width:0}
+.strow .cname,.chitem .cname{display:block;font-weight:700;line-height:1.5}
+.strow .cname{font-size:16px}
+.chitem .cname{font-size:15.5px}
+.strow .cmeta{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.chitem .csub{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.6}
+.chitem .cmeta{display:block;color:#4b5a68;font-size:12.5px;margin-top:6px;font-weight:600}
+.strow .arw,.chitem .arw{color:#a9b6c1;font-size:19px;flex:none;line-height:1}
+.minitag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:var(--r-pill);margin-top:7px;margin-inline-end:6px}
+.minitag.done{background:var(--brand-soft);color:var(--brand-2)}
+.minitag.few{background:#fff7e6;color:var(--amber)}
 /* exam */
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px 16px;margin-top:14px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px 16px;margin-top:12px;box-shadow:var(--shadow)}
 .chip{display:inline-block;background:var(--brand-soft);color:var(--brand-2);font-size:12.5px;
-  padding:3px 10px;border-radius:99px;margin-bottom:12px}
-.qtext{font-size:18.5px;font-weight:700;line-height:1.65;margin:0 0 16px}
+  padding:3px 10px;border-radius:var(--r-pill);margin-bottom:12px}
+.qtext{font-size:18px;font-weight:700;line-height:1.65;margin:0 0 16px}
 .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;
-  background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 13px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-md);padding:13px;
   margin-bottom:10px;transition:background .15s,border-color .15s;line-height:1.6}
 .opt .ltr{width:26px;height:26px;border-radius:50%;background:#eef1f4;color:#4b5a68;flex:none;
   display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
 .opt.sel{border-color:var(--brand);background:var(--brand-soft)}
 .opt.sel .ltr{background:var(--brand);color:#fff}
 .nav{display:flex;gap:10px;margin-top:16px}
-.btn{flex:1;border-radius:14px;padding:14px;font-weight:700;text-align:center;border:1.5px solid var(--line);background:#fff}
+.btn{flex:1;border-radius:var(--r-md);padding:14px 12px;font-weight:700;text-align:center;
+  border:1.5px solid var(--line);background:var(--card);font-size:15.5px;line-height:1.35}
 .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
 .btn.primary:disabled{background:#cbd5db;border-color:#cbd5db;color:#42525f}
-.btn.ghost{background:#fff;color:var(--brand-2)}
-.hint{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
+.btn.ghost{background:var(--card);color:var(--brand-2)}
+.hint{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px;line-height:1.7}
 /* grid overlay */
 .sheet{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40;display:none;align-items:flex-end}
 .sheet.on{display:flex}
-.sheet-in{background:#fff;width:100%;max-height:78vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.sheet-in{background:var(--card);width:100%;max-height:78vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
 .sheet h3{margin:0 0 12px;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
 .grid button{height:44px;border-radius:11px;background:#f1f3f5;color:#4b5a68;font-weight:700;font-size:14px}
 .grid button.done{background:var(--brand-soft);color:var(--brand-2)}
 .grid button.cur{outline:2px solid var(--brand);outline-offset:1px}
 /* result */
-.score{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;margin-top:16px}
-.score .num{font-size:52px;font-weight:800;line-height:1;color:var(--brand-2)}
-.score .of{color:var(--muted);font-size:15px;margin-top:6px}
-.score .msg{margin-top:10px;font-size:16px;font-weight:600}
+.score{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 16px;
+  text-align:center;margin-top:12px;box-shadow:var(--shadow)}
+.score .num{font-size:48px;font-weight:800;line-height:1.1;color:var(--brand-2);font-variant-numeric:tabular-nums}
+.score .of{color:var(--muted);font-size:14.5px;margin-top:6px}
+.score .msg{margin-top:10px;font-size:15.5px;font-weight:600}
+.chsum{display:flex;gap:10px;margin-top:12px}
+.chsum .b{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;text-align:center;box-shadow:var(--shadow)}
+.chsum .b b{display:block;font-size:21px;line-height:1.35;color:var(--brand-2);font-variant-numeric:tabular-nums}
+.chsum .b span{font-size:12.5px;color:var(--muted)}
 .chapters{margin-top:14px}
-.crow{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:14px}
-.crow .cn{flex:1;min-width:0;color:#33414f;font-size:13.5px;line-height:1.4}
-.crow .cb{width:96px;height:8px;background:#e9edf1;border-radius:99px;overflow:hidden;flex:none}
-.crow .cb i{display:block;height:100%;background:var(--brand);border-radius:99px}
-.crow .cv{width:52px;text-align:left;color:var(--muted);font-size:13px;flex:none}
-.filters{display:flex;gap:8px;margin:18px 0 4px}
-.filters button{padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:#4b5a68}
+.crow{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.crow .cn{flex:1;min-width:0;color:#33414f;font-size:13px;line-height:1.45}
+.crow .cb{width:96px;height:7px;background:#e9edf1;border-radius:var(--r-pill);overflow:hidden;flex:none}
+.crow .cb i{display:block;height:100%;background:var(--brand);border-radius:var(--r-pill)}
+.crow .cv{width:54px;text-align:left;color:var(--muted);font-size:12.5px;flex:none;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.filters button{padding:9px 14px;border-radius:var(--r-pill);border:1.5px solid var(--line);background:var(--card);
+  font-size:13.5px;font-weight:600;color:#4b5a68}
 .filters button.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:12px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:15px;margin-top:10px;box-shadow:var(--shadow)}
 .rev .rq{font-weight:700;line-height:1.6;margin:0 0 10px}
-.rev .ro{font-size:14.5px;padding:8px 11px;border-radius:10px;margin-bottom:6px;line-height:1.6;display:flex;gap:8px}
+.rev .ro{font-size:14px;padding:8px 11px;border-radius:var(--r-sm);margin-bottom:6px;line-height:1.6;display:flex;gap:8px}
 .rev .ro.correct{background:var(--ok-soft);border:1px solid #bfe3ca}
 .rev .ro.wrong{background:var(--bad-soft);border:1px solid #f3c9c9}
 .rev .ro.neutral{background:#f7f9fa;border:1px solid #edf1f4;color:#54626f}
-.rev .why{font-size:14px;background:#fbfcfd;border-right:3px solid var(--brand);padding:9px 11px;border-radius:8px;color:#33414f;line-height:1.65}
-.rev .badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:auto;flex:none}
+.rev .why{font-size:13.5px;background:#fbfcfd;border-right:3px solid var(--brand);padding:9px 11px;border-radius:8px;color:#33414f;line-height:1.7}
+.rev .badge{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:var(--r-pill);margin-right:auto;flex:none}
 .badge.ok{background:#d6efdf;color:#14532d}
 .badge.no{background:#f9d9d9;color:#7f1d1d}
 .foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.8}
+/* paper (cover) */
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-top:12px;box-shadow:var(--shadow)}
+.paper h2{margin:0 0 4px;font-size:17.5px}
+.paper .sub2{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.7}
+.frow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.frow:last-of-type{border-bottom:0}
+.frow b{font-weight:600;color:#3b4a58}
+.frow span{color:var(--ink);text-align:left}
+input.finput{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;margin-top:6px}
+.modelchips{display:flex;gap:8px;margin-top:8px}
+.modelchips button{width:46px;height:44px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);font-weight:700;color:#4b5a68}
+.modelchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+textarea.ans{width:100%;min-height:120px;padding:12px;border:1.5px solid var(--line);border-radius:var(--r-sm);font-family:inherit;font-size:15px;line-height:1.75;resize:vertical;background:var(--card);color:var(--ink)}
+.essay{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;margin-top:12px;box-shadow:var(--shadow)}
+.essay h4{margin:0 0 6px;font-size:15px;color:var(--brand-2)}
+.essay .lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin:14px 0 4px}
+.points{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.9}
+.marks{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;flex-wrap:wrap}
+.marks select{padding:9px 10px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);font-family:inherit;font-size:15px;color:var(--ink)}
+.badge2{background:#fff7e6;color:var(--amber);font-size:11.5px;padding:2px 9px;border-radius:var(--r-pill);font-weight:700}
+.mine{background:#fbfcfd;border-right:3px solid #94a3b8;padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.7;white-space:pre-wrap}
+.secbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e9f2f0;color:#0d5a53;
+  font-size:13px;font-weight:700;padding:9px 12px;border-radius:var(--r-sm);margin-bottom:12px;line-height:1.5}
+.secbar span{font-weight:400;color:#4a6b66;font-size:12px;flex:none}
+.secrow{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-top:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.secrow b{font-size:14.5px}
+.secrow i{font-style:normal;color:var(--brand-2);font-weight:700;font-size:13.5px;flex:none}
+@media (max-width:420px){
+  .hero h2{font-size:19.5px}
+  .tabs button{font-size:13px}
+  .qtext{font-size:17.5px}
+  .wrap{padding:0 14px 44px}
+}
 @media (prefers-color-scheme: dark){
-  :root{--bg:#0e1418;--card:#162027;--ink:#e8eef2;--muted:#9fb0bd;--line:#25333d;--brand-soft:#12312e;--brand-2:#5ec7ba}
+  :root{--bg:#0e1418;--card:#162027;--ink:#e8eef2;--muted:#9fb0bd;--line:#25333d;--brand-soft:#12312e;--brand-2:#5ec7ba;
+    --shadow:none}
   .opt{background:#162027;border-color:#2b3a45}
   .opt .ltr{background:#22303a;color:#b9c8d4}
   .btn{background:#162027;border-color:#2b3a45}
@@ -159,39 +235,20 @@ body.devin{padding-bottom:132px}
   .chip{background:#12312e;color:#5ec7ba}
   .top{background:#0b3d38}
   .hint{color:#9fb0bd}
-}
-.secbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e9f2f0;color:#0d5a53;font-size:13px;font-weight:700;padding:9px 12px;border-radius:12px;margin-bottom:12px}
-.secbar span{font-weight:400;color:#4a6b66;font-size:12px}
-.secrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.secrow b{font-size:15px}
-.secrow i{font-style:normal;color:var(--brand-2);font-weight:700}
-@media (prefers-color-scheme: dark){.secbar{background:#12312e;color:#8fe0d5}.secbar span{color:#9fb0bd}}
-.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-.paper h2{margin:0 0 4px;font-size:18px}
-.paper .sub2{color:var(--muted);font-size:13px;margin-bottom:12px}
-.frow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.frow:last-of-type{border-bottom:0}
-.frow b{font-weight:600;color:#3b4a58}
-.frow span{color:var(--ink);text-align:left}
-input.finput{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;margin-top:6px}
-.modelchips{display:flex;gap:8px;margin-top:8px}
-.modelchips button{width:46px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:#4b5a68}
-.modelchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
-textarea.ans{width:100%;min-height:120px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;line-height:1.75;resize:vertical;background:#fff;color:var(--ink)}
-.essay{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
-.essay h4{margin:0 0 6px;font-size:15px;color:var(--brand-2)}
-.essay .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 4px}
-.points{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.9}
-.marks{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;flex-wrap:wrap}
-.marks select{padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-size:15px;color:var(--ink)}
-.badge2{background:#fff7e6;color:#b45309;font-size:12px;padding:2px 9px;border-radius:99px;font-weight:700}
-.mine{background:#fbfcfd;border-right:3px solid #94a3b8;padding:10px 12px;border-radius:8px;font-size:14.5px;line-height:1.7;white-space:pre-wrap}
-@media (prefers-color-scheme: dark){
- input.finput,textarea.ans,.marks select,.modelchips button{background:#1b262e;border-color:#2b3a45;color:#e8eef2}
- .modelchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
- .frow b{color:#c6d3de}
- .mine{background:#1b262e;border-color:#3b4a58;color:#d3dee6}
- .badge2{background:#3a2a10;color:#f0c47a}
+  .tabs{background:#1b262e}
+  .tabs button{color:#b9c8d4}
+  .tabs button.on{background:#12312e;color:#7ee0d3}
+  .strow .cnum,.chitem .cnum{background:#12312e;color:#5ec7ba}
+  .chitem .cmeta{color:#b9c8d4}
+  .minitag.few{background:#3a2a10;color:#f0c47a}
+  .secbar{background:#12312e;color:#8fe0d5}
+  .secbar span{color:#9fb0bd}
+  input.finput,textarea.ans,.marks select,.modelchips button{background:#1b262e;border-color:#2b3a45;color:#e8eef2}
+  .modelchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .frow b{color:#c6d3de}
+  .mine{background:#1b262e;border-color:#3b4a58;color:#d3dee6}
+  .badge2{background:#3a2a10;color:#f0c47a}
+  .modalbox{background:#162027}
 }
 </style>
 </head>
@@ -209,6 +266,8 @@ const LTR = ['أ','ب','ج','د'];
 const KEY = 'exam.paper.v1.';
 /* ====== إعدادات وضع المطور ====== */
 const DEV = { passcode:'2026', taps:7, version:'الإصدار 1.0 — ديسمبر 2026' };
+const IC_BACK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const IC_NEXT='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 let DEVON = false; try{ DEVON = sessionStorage.getItem('exam.dev')==='1'; }catch(e){}
 /* ================================ */
 const app = document.getElementById('app');
@@ -274,6 +333,9 @@ function rerender(){
   if(S.view==='exam') renderExam();
   else if(S.view==='result') renderResult();
   else if(S.view==='cover' && S.cid) openCover(S.cid);
+  else if(S.view==='units' && ST.cid) renderUnits(ST.cid);
+  else if(S.view==='stest' && ST.cid) renderSelfTest();
+  else if(S.view==='sresult' && ST.cid) renderSelfResult();
   else renderHome();
 }
 function renderDevBar(){
@@ -312,6 +374,7 @@ function renderDevBar(){
 
 function renderHome(){
   S.view='home'; S.cid=null;
+  const tab = S.homeTab==='self'?'self':'exam';
   const cards = COURSES.map((c,idx)=>{
     const saved=load(c.id);
     const total=c.sections&&c.sections.length?totalQ(c):0;
@@ -322,18 +385,41 @@ function renderHome(){
     else if(saved&&saved.submitted){ const last=lastScore(c.id); tag='<span class="tag resume">'+(last!==null?('آخر نتيجة: '+last+' من '+objQ(c).length+' — اعرض النتيجة'):'خلصت الامتحان — اعرض النتيجة')+'</span>'; }
     else if(answered>0) tag='<span class="tag resume">متابعة من سؤال '+(answered+1)+'</span>';
     else tag='<span class="tag ready">ابدأ الامتحان</span>';
+    const info='امتحان '+esc(c.info.date)+' · '+totalQ(c)+' سؤال · '+chapCount(c)+' فصول';
     return '<button class="course" data-cid="'+c.id+'" '+(ready?'':'disabled')+'>'
       +'<span class="num">'+(idx+1)+'</span>'
       +'<span class="body"><span class="name">'+esc(c.name)+'</span>'
-      +'<span class="meta">'+esc(c.meta)+'</span><br>'+tag+'</span></button>';
+      +'<span class="meta">'+(ready?info:'قيد الإعداد')+'</span>'
+      +'<span class="tags">'+tag+'</span></span></button>';
   }).join('');
-  app.innerHTML='<div class="top"><div class="top-in"><div style="flex:1"><h1>امتحانات المقررات<span class="sub">خدمة اجتماعية — المستوى الأول انتساب</span></h1></div></div></div>'
-    +'<div class="wrap"><div class="hero"><h2>اختار المادة وابدأ</h2>'
+  const stRows = COURSES.map((c,idx)=>{
+    const ready=!!(c.sections&&c.sections.length);
+    const u=ready?unitsOf(c).length:0;
+    const meta=UNITS[c.id]?(u+' مجموعات من العناصر'):(u+' فصول');
+    return '<button class="strow" data-cid="'+c.id+'" '+(ready?'':'disabled')+'>'
+      +'<span class="cnum">'+(idx+1)+'</span>'
+      +'<span class="cbody"><span class="cname">'+esc(c.name)+'</span>'
+      +'<span class="cmeta">'+esc(ready?meta:'قيد الإعداد')+'</span></span>'
+      +'<span class="arw">'+IC_NEXT+'</span></button>';
+  }).join('');
+  const examBody='<div class="hero"><h2>اختار المادة وابدأ</h2>'
     +'<p>كل مادة بنفس ترتيب ورقة الامتحان: صح وغلط، ثم اختيار من متعدد، ثم مقالي. الدرجة تُحسب للأسئلة الموضوعية، والمقالي بتصححه بنفسك بعد الامتحان.</p></div>'
-    +cards
+    +cards;
+  const selfBody='<div class="hero"><h2>اختبر نفسك في فصل</h2>'
+    +'<p>اختار المادة، وبعدين الفصل اللي خلصت مذاكرته. كل اختبار فيه أسئلة الفصل الموضوعية بس (صح وغلط واختيار من متعدد) — من غير وقت، وتقدر ترجع تغيّر إجابتك، وفي الآخر درجتك ومراجعة الصح وليه.</p>'
+    +'<p style="margin-top:8px;font-size:13.5px">ده حاجة تانية خالص غير الامتحان الكامل — الامتحان الكامل بمية سؤال والوقت والمقالي لسه زي ما هو في التاب التاني.</p></div>'
+    +stRows;
+  app.innerHTML='<div class="top"><div class="top-in"><div style="flex:1"><h1>امتحانات المقررات<span class="sub">خدمة اجتماعية — المستوى الأول انتساب</span></h1></div></div></div>'
+    +'<div class="wrap">'
+    +'<div class="tabs"><button id="tabExam" class="'+(tab==='exam'?'on':'')+'">الامتحان الكامل</button>'
+    +'<button id="tabSelf" class="'+(tab==='self'?'on':'')+'">اختبر نفسك في فصل</button></div>'
+    +(tab==='exam'?examBody:selfBody)
     +'<div class="foot">يعمل بدون إنترنت · تقدمك وإجاباتك محفوظة على هذا الجهاز فقط<br>الأسئلة مأخوذة من فصول المقرر الرسمية<div class="credit">By Muhannad</div><div class="ver" id="ver">'+esc(DEV.version)+'</div></div></div>';
   const hv=document.getElementById('ver'); if(hv) hv.onclick=versionTap;
   app.querySelectorAll('.course').forEach(b=>b.onclick=()=>openCover(b.dataset.cid));
+  app.querySelectorAll('.strow').forEach(b=>b.onclick=()=>renderUnits(b.dataset.cid));
+  document.getElementById('tabExam').onclick=()=>{ if(tab!=='exam'){ S.homeTab='exam'; renderHome(); } };
+  document.getElementById('tabSelf').onclick=()=>{ if(tab!=='self'){ S.homeTab='self'; renderHome(); } };
   renderDevBar();
 }
 
@@ -349,7 +435,7 @@ function openCover(cid){
   const nEs=essQ(c).length;
   const started=Object.keys(S.answers).length>0||Object.keys(S.essays).length>0;
   const models=['أ','ب','ج','د'].map(m=>'<button data-m="'+m+'" class="'+(S.info.model===m?'on':'')+'">'+m+'</button>').join('');
-  app.innerHTML='<div class="top"><div class="top-in"><button class="iconbtn" id="back">›</button>'
+  app.innerHTML='<div class="top"><div class="top-in"><button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
     +'<h1>'+esc(c.name)+'<span class="sub">ورقة الامتحان</span></h1></div></div>'
     +'<div class="wrap"><div class="paper">'
     +'<h2>امتحان '+esc(c.name)+'</h2><div class="sub2">نموذج تجريبي إلكتروني بنفس ترتيب ورقة الامتحان</div>'
@@ -399,8 +485,8 @@ function timeInfo(){
 function tick(){
   const el=document.getElementById('timer'); if(!el) return;
   const t=timeInfo(); if(!t){ el.textContent='—'; el.className='timer'; return; }
-  if(t.paused){ el.textContent='⏸ '+fmtT(Math.max(0,t.left)); el.className='timer paused'; }
-  else if(t.left>0){ el.textContent='⏱ '+fmtT(t.left); el.className='timer'+(t.left<600000?' warn':''); }
+  if(t.paused){ el.textContent='موقوف '+fmtT(Math.max(0,t.left)); el.className='timer paused'; }
+  else if(t.left>0){ el.textContent=fmtT(t.left); el.className='timer'+(t.left<600000?' warn':''); }
   else { el.textContent='وقت إضافي '+fmtT(-t.left); el.className='timer over'; }
   const note=document.getElementById('tnote'); if(note) note.style.display=t.left<=0?'block':'none';
 }
@@ -431,7 +517,7 @@ function renderExam(){
   }
   const last=S.i===n-1;
   app.innerHTML='<div class="top"><div class="top-in">'
-    +'<button class="iconbtn" id="back">›</button>'
+    +'<button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
     +'<h1>'+esc(c.name)+'<span class="sub">سؤال '+(S.i+1)+' من '+n+' · نموذج '+esc(S.info.model)+(S.info.seat?(' · جلوس '+esc(S.info.seat)):'')+'</span></h1>'
     +'<span class="timer" id="timer">—</span>'
     +'<button class="iconbtn" id="map">☰</button></div><div class="pbar"><i style="width:'+pct+'%"></i></div></div>'
@@ -508,7 +594,7 @@ function renderResult(){
       +'<div class="lbl">نقاط التصحيح</div><ul class="points">'+q.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'
       +'<div class="marks"><span>درجتك في السؤال:</span><select data-essay="'+idx+'" id="mk'+idx+'"><option value="">—</option>'+opts+'</select><span class="badge2">من '+q.max+'</span></div></div>';
   }).join('');
-  app.innerHTML='<div class="top"><div class="top-in"><button class="iconbtn" id="back">›</button>'
+  app.innerHTML='<div class="top"><div class="top-in"><button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
     +'<h1>نتيجتك<span class="sub">'+esc(c.name)+' · نموذج '+esc(S.info.model)+'</span></h1></div></div>'
     +'<div class="wrap">'
     +'<div class="paper" style="margin-top:12px"><div class="frow"><b>الاسم</b><span>'+(esc(S.info.name)||'—')+'</span></div>'
@@ -563,6 +649,212 @@ function drawReview(onlyWrong){
       +'<p class="rq">'+esc(q.q)+'</p>'+opts+'<div class="why"><b>ليه:</b> '+esc(q.why)+'</div></div>';
   });
   document.getElementById('review').innerHTML=n?out:'<div class="hint">مفيش أخطاء — كل الإجابات صح 👏</div>';
+}
+
+
+/* ====== اختبر نفسك — فصل بفصل (قسم منفصل عن الامتحان الكامل) ====== */
+const SKEY = 'exam.self.v1.';
+let ST = {cid:null, u:0, i:0, answers:{}, result:null};
+
+/* وحدات الاختبار: المادة العادية = فصولها. مدخل الخدمة = مجموعات عناصر د. نصر (١–٤، ٥–٨، ٩–١٢، ١٣–١٦، ١٧–٢٠)
+   ranges = أرقام أسئلة المادة الموضوعية (١ إلى ٩٥) اللي بتخص كل مجموعة، من غير أسئلة المقالي. */
+const UNITS = {
+  sw: { groups: [
+    {name:'العناصر ١–٤',  sub:'تعريفات الرعاية الاجتماعية ومداخلها ومكوناتها وخصائصها', ranges:[[1,13],[41,54],[58,58]]},
+    {name:'العناصر ٥–٨',  sub:'أهداف الرعاية الاجتماعية وميادينها وفلسفتها ومبادئها', ranges:[[14,21],[55,56],[59,68]]},
+    {name:'العناصر ٩–١٢', sub:'التشريعات والتطور التاريخي والمشكلات والمتغيرات', ranges:[[22,28],[57,57],[69,78]]},
+    {name:'العناصر ١٣–١٦', sub:'تعريف الخدمة الاجتماعية: صعوبته وشروط التعريف وأهميته والاصطلاحي والإجرائي والوظائف', ranges:[[29,31],[34,34],[79,82],[84,84]]},
+    {name:'العناصر ١٧–٢٠', sub:'مقومات المهنة وموقعها وعلاقتها بالرعاية ومجالات الممارسة', ranges:[[32,33],[35,40],[83,83],[85,95]]}
+  ]}
+};
+
+function chapCount(c){ return (c.chapters||[]).length; }
+function unitsOf(c){
+  if(c._units) return c._units;
+  const all=objQ(c), def=UNITS[c.id];
+  if(def){
+    c._units=def.groups.map((g,gi)=>{
+      const idx=[];
+      g.ranges.forEach(r=>{ for(let i=r[0];i<=r[1];i++) idx.push(i-1); });
+      return {key:String(gi+1), name:g.name, sub:g.sub||'', num:gi+1, qs:idx.filter(i=>all[i]).map(i=>all[i])};
+    });
+  } else {
+    c._units=(c.chapters||[]).map((name,i)=>({key:String(i+1), name:name, sub:'', num:i+1,
+      qs:all.filter(q=>Number(q.c)===i+1)}));
+  }
+  return c._units;
+}
+function selfProgGet(cid,u){ try{ return JSON.parse(localStorage.getItem(SKEY+cid+'.'+u)||'null'); }catch(e){ return null; } }
+function selfProgSet(cid,u,v){ try{ if(v===null) localStorage.removeItem(SKEY+cid+'.'+u); else localStorage.setItem(SKEY+cid+'.'+u,JSON.stringify(v)); }catch(e){} }
+function selfLast(cid,u){ try{ return JSON.parse(localStorage.getItem(SKEY+cid+'.'+u+'.last')||'null'); }catch(e){ return null; } }
+function selfLastSet(cid,u,v){ try{ localStorage.setItem(SKEY+cid+'.'+u+'.last',JSON.stringify(v)); }catch(e){} }
+function selfAnswered(qs){ let n=0; qs.forEach((q,k)=>{ if(ST.answers[k]!==undefined) n++; }); return n; }
+function unitOf(c){ const us=unitsOf(c); return us[ST.u-1]||null; }
+
+function renderUnits(cid){
+  const c=course(cid); if(!c||!c.sections||!c.sections.length) return renderHome();
+  S.view='units'; ST.cid=cid;
+  const us=unitsOf(c);
+  const rows=us.map(u=>{
+    const n=u.qs.length, prog=selfProgGet(cid,u.key), last=selfLast(cid,u.key);
+    const done=prog?Object.keys(prog.answers||{}).length:0;
+    let meta, tags='';
+    if(!n){ meta='مفيش أسئلة موضوعية في الجزء ده'; }
+    else {
+      meta=n+' سؤال موضوعي';
+      if(last) meta+=' · آخر نتيجة '+last.score+' من '+last.n;
+      if(done&&done<n) tags='<span class="minitag done">متابعة من سؤال '+(done+1)+'</span>';
+      else if(last) tags='<span class="minitag done">خلصته قبل كده</span>';
+      if(n<8) tags='<span class="minitag few">أسئلة قليلة</span>'+tags;
+    }
+    return '<button class="chitem" data-u="'+u.key+'" '+(n?'':'disabled')+'>'
+      +'<span class="cnum">'+u.num+'</span>'
+      +'<span class="cbody"><span class="cname">'+esc(u.name)+'</span>'
+      +(u.sub?'<span class="csub">'+esc(u.sub)+'</span>':'')
+      +'<span class="cmeta">'+esc(meta)+'</span>'+tags+'</span>'
+      +'<span class="arw">'+IC_NEXT+'</span></button>';
+  }).join('');
+  const isEl=!!UNITS[c.id];
+  app.innerHTML='<div class="top"><div class="top-in">'
+    +'<button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
+    +'<h1>اختبر نفسك<span class="sub">'+esc(c.name)+'</span></h1></div></div>'
+    +'<div class="wrap"><div class="hero" style="padding:18px 4px 0"><h2>'+(isEl?'اختار مجموعة العناصر':'اختار الفصل')+'</h2>'
+    +'<p>'+(isEl?'المادة دي بتتذاكر بالعناصر العشرين بتوع دكتور نصر، مقسومة ٤ عناصر في كل مجموعة.':'اختار الفصل اللي خلصت مذاكرته، وهتجاوب أسئلته لوحدها.')+'</p></div>'
+    +'<div class="chlist">'+rows+'</div>'
+    +'<div class="hint" style="text-align:right;margin-top:16px">الأسئلة المقالية مش موجودة هنا — دي في الامتحان الكامل بس.</div>'
+    +'<div class="credit">By Muhannad</div>'
+    +'<div class="ver" id="ver">'+esc(DEV.version)+'</div>'
+    +'</div>';
+  document.getElementById('back').onclick=renderHome;
+  const hv=document.getElementById('ver'); if(hv) hv.onclick=versionTap;
+  app.querySelectorAll('.chitem').forEach(b=>b.onclick=()=>startSelf(cid,Number(b.dataset.u)));
+  renderDevBar();
+  window.scrollTo(0,0);
+}
+
+function startSelf(cid,u){
+  const c=course(cid); if(!c) return;
+  const unit=unitsOf(c)[u-1]; if(!unit||!unit.qs.length) return;
+  const prog=selfProgGet(cid,unit.key);
+  ST.cid=cid; ST.u=u; ST.result=null;
+  if(prog&&prog.answers&&Object.keys(prog.answers).length){
+    ST.answers=prog.answers; ST.i=Math.min(prog.i||0,unit.qs.length-1);
+  } else { ST.answers={}; ST.i=0; }
+  renderSelfTest();
+}
+
+function selfSave(){ if(!ST.cid||!ST.u) return; selfProgSet(ST.cid,String(ST.u),{answers:ST.answers,i:ST.i}); }
+
+function renderSelfTest(){
+  const c=course(ST.cid); if(!c) return renderHome();
+  const unit=unitOf(c); if(!unit) return renderUnits(ST.cid);
+  const qs=unit.qs, n=qs.length;
+  if(!n) return renderUnits(ST.cid);
+  if(ST.i>=n) ST.i=n-1; if(ST.i<0) ST.i=0;
+  S.view='stest';
+  const q=qs[ST.i];
+  const answered=selfAnswered(qs);
+  const pct=n?Math.round(answered/n*100):0;
+  const last=ST.i===n-1;
+  const opts=q.o.map((op,k)=>{
+    const sel=ST.answers[ST.i]===k?' sel':'';
+    const mark=q.kind==='tf'?'':'<span class="ltr">'+LTR[k]+'</span>';
+    return '<button class="opt'+sel+'" data-k="'+k+'">'+mark+'<span>'+esc(op)+'</span></button>';
+  }).join('');
+  app.innerHTML='<div class="top"><div class="top-in">'
+    +'<button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
+    +'<h1>'+esc(c.name)+'<span class="sub">اختبر نفسك · '+esc(unit.name)+'</span></h1>'
+    +'<button class="hbtn" id="fin">خلّص</button>'
+    +'</div><div class="pbar"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="pinfo"><span>سؤال '+(ST.i+1)+' من '+n+'</span><span>جاوبت '+answered+' من '+n+'</span></div></div>'
+    +'<div class="wrap"><div class="qcard">'
+    +'<div class="secbar">'+esc(unit.name)+'<span>'+n+' أسئلة</span></div>'
+    +'<span class="chip">'+esc(q.secTitle)+'</span>'
+    +'<p class="qtext">'+esc(q.q)+'</p>'+opts+'</div>'
+    +'<div class="nav">'
+    +'<button class="btn ghost" id="prev" '+(ST.i===0?'disabled style="opacity:.45"':'')+'>السابق</button>'
+    +(last?'<button class="btn primary" id="next">خلّص واعرض النتيجة</button>':'<button class="btn primary" id="next">التالي</button>')
+    +'</div>'
+    +'<div class="hint">'+(last?'ده آخر سؤال — سلّم تشوف درجتك والصح وليه':'من غير وقت — خد وقتك، وتقدر ترجع لأي سؤال تغيّر إجابتك قبل ما تسلّم')+'</div>'
+    +'</div>';
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ ST.answers[ST.i]=Number(b.dataset.k); selfSave(); renderSelfTest(); });
+  document.getElementById('back').onclick=()=>{ selfSave(); renderUnits(ST.cid); };
+  document.getElementById('fin').onclick=()=>submitSelf(false);
+  const prev=document.getElementById('prev'); if(prev) prev.onclick=()=>{ if(ST.i>0){ ST.i--; selfSave(); renderSelfTest(); } };
+  const next=document.getElementById('next'); if(next) next.onclick=()=>{ if(ST.i<n-1){ ST.i++; selfSave(); renderSelfTest(); } else submitSelf(false); };
+  renderDevBar();
+  window.scrollTo(0,0);
+}
+
+function submitSelf(force){
+  const c=course(ST.cid); if(!c) return;
+  const unit=unitOf(c); if(!unit) return;
+  const qs=unit.qs, n=qs.length;
+  const answered=selfAnswered(qs);
+  if(!force&&answered<n){
+    uiAsk('تسليم الاختبار','جاوبت '+answered+' من '+n+' سؤال. الأسئلة اللي مش مجاوبة بتتحسب غلط. تسلّم برضه؟','سلّم',()=>submitSelf(true));
+    return;
+  }
+  let score=0; qs.forEach((q,k)=>{ if(ST.answers[k]===q.a) score++; });
+  ST.result={score:score,n:n};
+  selfLastSet(ST.cid,unit.key,{score:score,n:n,at:Date.now()});
+  selfProgSet(ST.cid,unit.key,null);
+  renderSelfResult();
+}
+
+function renderSelfResult(){
+  const c=course(ST.cid); if(!c) return renderHome();
+  const unit=unitOf(c); if(!unit) return renderUnits(ST.cid);
+  const n=unit.qs.length;
+  const r=ST.result||{score:0,n:n};
+  const pct=n?Math.round(r.score/n*100):0;
+  const wrong=n-r.score;
+  const msg=pct>=90?'ممتاز — الجزء ده معاك':pct>=80?'كويس جدا — راجع الأخطاء وهيبقى تمام':pct>=70?'مقبول — محتاج مراجعة للأخطاء':'محتاج ترجع تقرا الجزء ده تاني';
+  S.view='sresult';
+  app.innerHTML='<div class="top"><div class="top-in">'
+    +'<button class="iconbtn" id="back" aria-label="رجوع" title="رجوع">'+IC_BACK+'</button>'
+    +'<h1>نتيجة الاختبار<span class="sub">'+esc(c.name)+' · '+esc(unit.name)+'</span></h1></div></div>'
+    +'<div class="wrap">'
+    +'<div class="score"><div class="num">'+r.score+'</div><div class="of">من '+n+' — '+pct+'%</div>'
+    +'<div class="msg">'+msg+'</div></div>'
+    +'<div class="chsum"><div class="b"><b>'+r.score+'</b><span>صح</span></div>'
+    +'<div class="b"><b>'+wrong+'</b><span>غلط</span></div>'
+    +'<div class="b"><b>'+pct+'%</b><span>النسبة</span></div></div>'
+    +'<div class="filters"><button class="on" id="cAll">كل الأسئلة</button><button id="cWrong">أخطائي فقط</button></div>'
+    +'<div id="creview"></div>'
+    +'<div class="credit">By Muhannad</div>'
+    +'<div class="nav" style="margin-top:18px"><button class="btn ghost" id="cAgain">أعد الاختبار</button><button class="btn primary" id="cList">اختار حاجة تانية</button></div>'
+    +'</div>';
+  document.getElementById('back').onclick=()=>renderUnits(ST.cid);
+  document.getElementById('cList').onclick=()=>renderUnits(ST.cid);
+  document.getElementById('cAgain').onclick=()=>{ ST.answers={}; ST.i=0; ST.result=null; selfProgSet(ST.cid,String(ST.u),null); renderSelfTest(); };
+  document.getElementById('cAll').onclick=()=>{ document.getElementById('cAll').classList.add('on'); document.getElementById('cWrong').classList.remove('on'); drawSelfReview(false); };
+  document.getElementById('cWrong').onclick=()=>{ document.getElementById('cWrong').classList.add('on'); document.getElementById('cAll').classList.remove('on'); drawSelfReview(true); };
+  drawSelfReview(false);
+  renderDevBar();
+  window.scrollTo(0,0);
+}
+
+function drawSelfReview(onlyWrong){
+  const c=course(ST.cid); const unit=unitOf(c);
+  if(!unit) return;
+  const qs=unit.qs;
+  let out='', cnt=0;
+  qs.forEach((q,k)=>{
+    const pick=ST.answers[k]; const right=pick===q.a;
+    if(onlyWrong&&right) return;
+    cnt++;
+    const opts=q.o.map((op,j)=>{
+      let cls='neutral',badge='';
+      if(j===q.a){ cls='correct'; badge='<span class="badge ok">الصح</span>'; }
+      if(j===pick&&!right){ cls='wrong'; badge='<span class="badge no">اختيارك</span>'; }
+      const mk=q.kind==='tf'?'':'<span>'+LTR[j]+'</span>';
+      return '<div class="ro '+cls+'">'+mk+'<span style="flex:1">'+esc(op)+'</span>'+badge+'</div>';
+    }).join('');
+    out+='<div class="rev"><div class="chip">'+esc(q.secTitle)+' · سؤال '+(k+1)+(pick===undefined?' · مش مجاوب':'')+'</div>'
+      +'<p class="rq">'+esc(q.q)+'</p>'+opts+'<div class="why"><b>ليه:</b> '+esc(q.why)+'</div></div>';
+  });
+  document.getElementById('creview').innerHTML=cnt?out:'<div class="hint">مفيش أخطاء هنا — كله صح 👏</div>';
 }
 
 renderHome();
