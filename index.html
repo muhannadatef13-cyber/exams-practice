@@ -198,7 +198,7 @@ textarea.ans{width:100%;min-height:120px;padding:12px;border:1.5px solid var(--l
 .tries{margin-top:14px}
 .tries h3{font-size:15px;margin:18px 0 8px}
 .tries .row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.try{flex:none;min-width:108px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 11px;scroll-snap-align:start}
+.try{flex:none;min-width:118px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 11px;scroll-snap-align:start}
 .try .n{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;align-items:center}
 .try .n b{font-weight:700;color:var(--brand-2);font-size:11px;background:var(--brand-soft);padding:0 6px;border-radius:99px}
 .try .s{font-size:22px;font-weight:800;color:var(--brand-2);line-height:1.25;font-variant-numeric:tabular-nums;margin-top:2px}
@@ -294,7 +294,7 @@ function triesBlock(c){
     const dt=prev?deltaTxt(a.score-prev.score):'';
     return '<div class="try'+(k===0?' now':'')+'">'
       +'<div class="n"><span>المحاولة '+(n-k)+'</span>'+(k===0?'<b>الآن</b>':'')+'</div>'
-      +'<div class="s">'+a.score+'<small> / '+total+'</small></div>'
+      +'<div class="s">'+a.score+'<small> من '+total+'</small></div>'
       +'<div class="p">'+pc+'%'+(dt?' · '+dt:'')+'</div>'
       +'<div class="d">'+fmtWhen(a.at)+'</div>'
       +'<div class="t">⏱ '+fmtClock(a.used)+'</div></div>';
@@ -314,7 +314,7 @@ function miniTries(c){
   if(!arr.length) return '';
   const show=arr.slice(0,3);
   const pills=show.map((a,k)=>{ const total=a.total||objQ(c).length;
-    return '<span class="tmini'+(k===0?' now':'')+'">'+a.score+'/'+total+' · '+Math.round(a.score/total*100)+'%</span>'; }).join('');
+    return '<span class="tmini'+(k===0?' now':'')+'">'+a.score+' من '+total+'</span>'; }).join('');
   const more=arr.length>3?('<span class="tmini">+ '+(arr.length-3)+'</span>'):'';
   return '<span class="tminis">'+pills+more+'</span>';
 }
